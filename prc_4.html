@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q&A Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    .questions {
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin: 15px 0;
+      font-weight: bold;
+      color: #444;
+    }
+    .buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    button:hover:not(:disabled) {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Questions container -->
+  <div class="questions" id="questionBox"></div>
+
+  <!-- Navigation buttons -->
+  <div class="buttons">
+    <button id="prevBtn" disabled>Previous</button>
+    <button id="nextBtn">Next</button>
+    <button id="popupBtn">Show Popup</button>
+  </div>
+
+  <script>
+    // Question data (pages with 3 questions each)
+    const questionPages = [
+      [
+        "What is DOM in JavaScript?",
+        "What is the difference between let, var, and const?",
+        "Explain event bubbling in JavaScript."
+      ],
+      [
+        "What are JavaScript promises?",
+        "What is async/await used for?",
+        "Explain closures in JavaScript."
+      ],
+      [
+        "What is the difference between == and ===?",
+        "What are arrow functions?",
+        "Explain hoisting in JavaScript."
+      ]
+    ];
+
+    let currentPage = 0;
+    const questionBox = document.getElementById("questionBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Function to load questions
+    function loadQuestions() {
+      questionBox.innerHTML = ""; 
+      questionPages[currentPage].forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.textContent = (i + 1) + ". " + q;
+        questionBox.appendChild(div);
+      });
+
+      // Disable buttons based on page
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === questionPages.length - 1;
+    }
+
+    // Event listeners for navigation
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage--;
+        loadQuestions();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentPage < questionPages.length - 1) {
+        currentPage++;
+        loadQuestions();
+      }
+    });
+
+    // Popup button
+    document.getElementById("popupBtn").addEventListener("click", () => {
+      alert("This is a sample popup alert!");
+    });
+
+    // Load first set of questions
+    loadQuestions();
+  </script>
+
+</body>
+</html>
